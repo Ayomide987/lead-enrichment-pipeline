@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Enrichment Pipeline — Lab (synthetic data)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <p class="badge">LAB · SYNTHETIC / FICTIONAL DATA ONLY</p>
+  <h1>Lead Enrichment Pipeline</h1>
+  <p>CSV import → validation → dedupe → mock provider-chain enrichment → ICP scoring → territory routing → CRM export.
+     No real people, no scraping, no real email addresses — every record uses example domains and fictional reps.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="input-h">
+    <h2 id="input-h">1 · Input CSV</h2>
+    <label for="csv">Paste leads CSV (columns: first_name,last_name,email,title,company,country,source)</label>
+    <textarea id="csv" rows="10" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="run" type="button">Run pipeline</button>
+      <button id="sample" type="button" class="ghost">Reset to synthetic sample</button>
+      <button id="download" type="button" class="ghost">Download CRM export (CSV)</button>
+    </div>
+  </section>
+  <section aria-labelledby="quality-h">
+    <h2 id="quality-h">2 · Data-quality report</h2>
+    <div id="quality" class="cards" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="leads-h">
+    <h2 id="leads-h">3 · Scored &amp; routed leads</h2>
+    <p class="hint">ICP weights (total 100): industry 25 · company size 25 · country 15 · seniority 20 · email quality 15.
+       Qualified (score ≥ 50, valid email) leads round-robin within territory; the rest go to the nurture queue.
+       Click a row to see its audit trail.</p>
+    <div class="tablewrap"><table id="leads">
+      <thead><tr><th>Lead</th><th>Company / domain</th><th>Enrichment (mock)</th><th>Score</th><th>Grade</th><th>Territory / segment</th><th>Owner</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div id="audit" aria-live="polite"></div>
+  </section>
+</main>
+<footer><p>Lab by Ayomide Titus Alonge, Ibadan. Mock providers only — production would use consented, licensed data sources (see README).</p></footer>
+<script src="/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"Lab: B2B lead enrichment pipeline — CSV import, dedupe, mock provider chain, ICP scoring, routing, CRM export. Synthetic/fictional data only.","engines":{"node":">=18"},"name":"lead-enrichment-pipeline","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}
